@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هاف مون سبأ | مساج منزلي فاخر</title>
+
+<!-- SNAP PIXEL -->
+<script>
+(function(e,t,n){
+if(e.snaptr)return;
+var a=e.snaptr=function(){
+a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)
+};
+a.queue=[];
+var s='script';
+var r=t.createElement(s);
+r.async=!0;
+r.src=n;
+var u=t.getElementsByTagName(s)[0];
+u.parentNode.insertBefore(r,u);
+})(window,document,'https://sc-static.net/scevent.min.js');
+
+snaptr('init','978b7a8f-ecb7-47e1-8a6f-444c2b5a58d7');
+snaptr('track','PAGE_VIEW');
+snaptr('track','VIEW_CONTENT');
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root { --gold:#D4AF37; --whatsapp:#25D366; }
+*{box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{margin:0;background:#000;color:#fff}
+
+/* HERO */
+.hero{text-align:center;padding:50px 20px;}
+.hero h1{color:var(--gold);font-size:2.8em;}
+.hero p{opacity:.9}
+
+/* SLIDER */
+.slider img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+/* OFFER */
+.offer{
+background:#161616;
+margin:20px;
+padding:25px;
+border-radius:25px;
+text-align:center;
+}
+.price{font-size:60px;color:var(--gold);font-weight:bold;}
+.urgency{color:#ff4d4d;margin-top:10px;font-weight:bold}
+
+/* BUTTON */
+.btn{
+width:90%;
+margin:10px auto;
+padding:18px;
+border:none;
+border-radius:50px;
+font-size:18px;
+font-weight:bold;
+display:block;
+text-decoration:none;
+text-align:center;
+}
+.whatsapp{background:var(--whatsapp);color:#fff;}
+.call{background:var(--gold);color:#000;}
+
+/* FLOAT */
+.float{
+position:fixed;
+bottom:20px;
+left:20px;
+width:65px;height:65px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+color:#fff;
+background:var(--whatsapp);
+}
+
+/* NOTIFY */
+.notify{
+position:fixed;
+bottom:100px;
+right:20px;
+background:#111;
+padding:10px 15px;
+border-radius:10px;
+display:none;
+}
+
+/* TRUST */
+.trust{text-align:center;margin:20px;font-size:14px;opacity:.8}
+
+/* TIMER */
+.timer{margin-top:10px;font-size:14px;background:#222;padding:5px 15px;border-radius:50px;display:inline-block}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+<h1>هاف مون سبأ</h1>
+<p>مساج رجالي احترافي يزيل التعب خلال 60 دقيقة 💆‍♂️</p>
+</div>
+
+<div class="slider">
+<img id="slide" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874">
+</div>
+
+<div class="offer">
+🔥 عرض اليوم فقط  
+<div class="price">139 ريال</div>
+
+<div class="urgency">
+🚨 ضغط عالي – متبقي 4 حجوزات فقط
+</div>
+
+<div class="timer" id="timer"></div>
+
+<a href="https://wa.me/966582042700?text=أرغب بالحجز الآن" class="btn whatsapp" onclick="snaptr('track','START_CHECKOUT')">
+احجز الآن واتساب 💬
+</a>
+
+<a href="tel:0582042700" class="btn call" onclick="snaptr('track','CONTACT')">
+اتصل الآن 📞
+</a>
+
+</div>
+
+<div class="trust">
+⭐⭐⭐⭐⭐ تقييم 4.9 من أكثر من 1200 عميل  
+<br>✔ خصوصية تامة ✔ مختصين محترفين ✔ وصول سريع
+</div>
+
+<!-- زر عائم -->
+<a href="https://wa.me/966582042700" class="float" onclick="snaptr('track','START_CHECKOUT')">💬</a>
+
+<!-- إشعارات -->
+<div class="notify" id="notify"></div>
+
+<script>
+
+// 🎯 سلايدر
+const imgs=[
+"https://images.unsplash.com/photo-1544161515-4ab6ce6db874",
+"https://images.unsplash.com/photo-1552693673-1bf958298935",
+"https://images.unsplash.com/photo-1519823551278-64ac92734fb1"
+];
+let i=0;
+setInterval(()=>{
+i=(i+1)%imgs.length;
+document.getElementById("slide").src=imgs[i];
+},3000);
+
+// 🔥 إشعارات
+const names=["محمد","خالد","أحمد","سعود","عبدالله"];
+setInterval(()=>{
+let n=names[Math.floor(Math.random()*names.length)];
+let box=document.getElementById("notify");
+box.innerText="🔥 "+n+" حجز قبل قليل";
+box.style.display="block";
+setTimeout(()=>box.style.display="none",3000);
+},6000);
+
+// ⏳ عداد ذكي
+let end=localStorage.getItem("end");
+if(!end){
+end=Date.now()+15*60*1000;
+localStorage.setItem("end",end);
+}
+
+setInterval(()=>{
+let diff=end-Date.now();
+if(diff<0) diff=0;
+
+let m=Math.floor(diff/60000);
+let s=Math.floor((diff%60000)/1000);
+
+document.getElementById("timer").innerText=
+"ينتهي خلال: "+m+":"+String(s).padStart(2,'0');
+},1000);
+
+</script>
+
+</body>
+</html>
